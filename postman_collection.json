@@ -1,0 +1,76 @@
+{
+  "info": {
+    "name": "ShadowTrack API",
+    "description": "API collection for the ShadowTrack Lost and Found system.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "http://localhost:3000/api/auth/register", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "auth", "register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@shadowtrack.edu\",\n  \"password\": \"Password@123\",\n  \"role\": \"Student\",\n  \"studentId\": \"USN999\",\n  \"department\": \"CSE\",\n  \"year\": 2,\n  \"phone\": \"9988776655\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "http://localhost:3000/api/auth/login", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "auth", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@shadowtrack.edu\",\n  \"password\": \"Password@123\",\n  \"role\": \"Student\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Admin Login",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "http://localhost:3000/api/auth/admin-login", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "auth", "admin-login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@shadowtrack.edu\",\n  \"password\": \"Admin@2024!\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Items",
+      "item": [
+        {
+          "name": "Get Items",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "http://localhost:3000/api/items", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "items"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Get Stats",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{admin_token}}" } ],
+            "url": { "raw": "http://localhost:3000/api/admin/stats", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "admin", "stats"] }
+          }
+        }
+      ]
+    }
+  ]
+}
